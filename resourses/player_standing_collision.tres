@@ -1,0 +1,4 @@
+[gd_resource type="CapsuleShape3D" load_steps=0 format=3 uid="uid://4i6h3du6y2bo"]
+
+[resource]
+radius = 0.4

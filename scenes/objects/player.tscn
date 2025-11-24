@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://0bj2h2tmmte7"]
+
+[ext_resource type="Script" uid="uid://btipba3vj4a42" path="res://scripts/player_controller.gd" id="1_a8lix"]
+[ext_resource type="Shape3D" path="res://resourses/player_standing_collision.tres" id="2_h5uus"]
+[ext_resource type="Shape3D" path="res://resourses/player_crouching_collision.tres" id="3_54rde"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_a8lix"]
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_a8lix")
+
+[node name="CollisionShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = ExtResource("2_h5uus")
+
+[node name="CollisionShapeCrouching" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = ExtResource("3_54rde")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_a8lix")
