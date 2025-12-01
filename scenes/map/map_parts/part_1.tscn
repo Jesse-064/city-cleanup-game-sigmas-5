@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://df7a7tssen4e6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kqi0k"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_12e0n"]
+
+[node name="Part1" type="Node3D"]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("BoxShape3D_kqi0k")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/CollisionShape3D"]
+mesh = SubResource("BoxMesh_12e0n")
