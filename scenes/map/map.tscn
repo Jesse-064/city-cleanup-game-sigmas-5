@@ -1,6 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://brpj7x4jmhqfw"]
-
-[ext_resource type="PackedScene" uid="uid://0bj2h2tmmte7" path="res://scenes/objects/player.tscn" id="1_sxf4j"]
+[gd_scene load_steps=12 format=3 uid="uid://brpj7x4jmhqfw"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tqkkf"]
 size = Vector3(50, 1, 50)
@@ -96,6 +94,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.961625, 0.55, 15.005619)
 
 [node name="point_4" type="Marker3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.949992, 0.55, 15.005619)
-
-[node name="Player" parent="." instance=ExtResource("1_sxf4j")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2531052, 0.5, 20.358183)
