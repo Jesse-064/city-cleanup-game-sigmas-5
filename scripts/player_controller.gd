@@ -6,7 +6,7 @@ extends CharacterBody3D
 
 var mouse_sens: float = 0.1
 
-const MAX_VELOCITY_AIR = 0.6
+const MAX_VELOCITY_AIR = 1.0
 const MAX_VELOCITY_GROUND = 6.0
 const MAX_ACCELERATION = 10 * MAX_VELOCITY_GROUND
 const GRAVITY = 9.8
@@ -16,11 +16,14 @@ const JUMP_IMPULSE = sqrt(2 * GRAVITY * 0.85)
 var friction = 8
 
 var direction = Vector3()
-var wish_jump
+var wish_jump: bool
 var crouching: bool
+var dashing: bool
+enum weapons {}
 
 func _physics_process(delta):
 	process_input()
+	process_weapons()
 	process_movement(delta)
 
 func _input(event: InputEvent) -> void:
@@ -47,15 +50,23 @@ func _input(event: InputEvent) -> void:
 		standing_collision.disabled = false
 		crouching_collision.disabled= true
 
-	
 func process_input():
 	direction = Vector3()
 	direction = -Input.get_axis("backward", "forward") * transform.basis.z + Input.get_axis("left", "right") * transform.basis.x
 	wish_jump = Input.is_action_just_pressed("jump")
+	dashing = Input.is_action_just_pressed("dash")
+	if Input.is_action_just_pressed("launch"):
+		force_set_velocity(Vector3(0, 0, 5))
+
+func process_weapons():
+	pass
 
 func process_movement(delta):
 	var wish_dir = direction.normalized()
 
+	if dashing:
+		force_set_velocity(direction * 10)
+	
 	if is_on_floor():
 		if wish_jump:
 			velocity.y = JUMP_IMPULSE
@@ -74,7 +85,10 @@ func accelerate(wish_dir: Vector3, max_velocity: float, delta):
 	var add_speed = clamp(max_velocity - current_speed, 0, MAX_ACCELERATION * delta)
 	
 	return velocity + add_speed * wish_dir
-	
+
+func force_set_velocity(dir: Vector3):
+	velocity = dir
+
 func update_velocity_ground(wish_dir: Vector3, delta):
 	# Apply friction when on the ground and then accelerate
 	var speed = velocity.length()
