@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://dxm3eyldi201b"]
+
+[ext_resource type="Script" uid="uid://dqeacn6q6lkbl" path="res://scripts/bullet.gd" id="1_ds4j2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ds4j2"]
+size = Vector3(0.099999994, 0.099999994, 0.29)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ds4j2"]
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.25
+
+[sub_resource type="SphereMesh" id="SphereMesh_r481e"]
+radius = 0.05
+height = 0.1
+
+[node name="Bullet" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_ds4j2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2351742e-08, -2.2351742e-08, -0.02500002)
+shape = SubResource("BoxShape3D_ds4j2")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_ds4j2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.120000005)
+mesh = SubResource("SphereMesh_r481e")

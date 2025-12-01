@@ -1,8 +1,10 @@
 extends CharacterBody3D
 
 @onready var head: Node3D = $Head
+@onready var hand: Node3D = $Head/Hand
 @onready var standing_collision: CollisionShape3D = $CollisionShape
 @onready var crouching_collision: CollisionShape3D = $CollisionShapeCrouching
+@onready var bullet = preload("res://scenes/objects/bullet.tscn")
 
 var mouse_sens: float = 0.1
 
@@ -17,6 +19,7 @@ var friction = 8
 
 var direction = Vector3()
 var wish_jump: bool
+var wish_shoot: bool
 var crouching: bool
 var dashing: bool
 enum weapons {}
@@ -54,12 +57,16 @@ func process_input():
 	direction = Vector3()
 	direction = -Input.get_axis("backward", "forward") * transform.basis.z + Input.get_axis("left", "right") * transform.basis.x
 	wish_jump = Input.is_action_just_pressed("jump")
+	wish_shoot = Input.is_action_pressed("shoot")
 	dashing = Input.is_action_just_pressed("dash")
 	if Input.is_action_just_pressed("launch"):
 		force_set_velocity(Vector3(0, 0, 5))
 
 func process_weapons():
-	pass
+	if wish_shoot:
+		var new_bullet = bullet.instantiate()
+		add_sibling(new_bullet)
+		new_bullet.global_transform = hand.global_transform
 
 func process_movement(delta):
 	var wish_dir = direction.normalized()

@@ -35,7 +35,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.29999995, -0.8)
 script = ExtResource("4_q8hb4")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Head/Hand"]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+transform = Transform3D(-4.371139e-08, 0, -1, -0.08715574, 0.9961947, 3.8096983e-09, 0.9961947, 0.08715574, -4.3545054e-08, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_q8hb4")
 mesh = SubResource("QuadMesh_h5uus")
 
