@@ -2,14 +2,18 @@
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kqi0k"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_12e0n"]
+[sub_resource type="BoxMesh" id="BoxMesh_kqi0k"]
 
 [node name="Part1" type="Node3D"]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="."]
+[node name="StaticBody3D7" type="StaticBody3D" parent="."]
+transform = Transform3D(20, 0, 0, 0, 0.5, 0, 0, 0, 20, 0, 0, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D7"]
+transform = Transform3D(0.9999998, 0, 0, 0, 0.9999999, 0, 0, 0, 1, 0, 0, 0)
 shape = SubResource("BoxShape3D_kqi0k")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/CollisionShape3D"]
-mesh = SubResource("BoxMesh_12e0n")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D7/CollisionShape3D"]
+transform = Transform3D(1.0000002, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_kqi0k")
+skeleton = NodePath("../..")

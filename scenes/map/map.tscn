@@ -1,4 +1,6 @@
-[gd_scene load_steps=12 format=3 uid="uid://brpj7x4jmhqfw"]
+[gd_scene load_steps=13 format=3 uid="uid://brpj7x4jmhqfw"]
+
+[ext_resource type="Script" uid="uid://b24vlyg0jolmt" path="res://scenes/map/map.gd" id="1_sxf4j"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tqkkf"]
 size = Vector3(50, 1, 50)
@@ -34,6 +36,7 @@ size = Vector3(68.614, 1.055, 50)
 size = Vector3(68.614, 1, 50)
 
 [node name="Map" type="Node3D"]
+script = ExtResource("1_sxf4j")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="."]
 
@@ -87,10 +90,10 @@ shape = SubResource("BoxShape3D_jcaow")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0.55, -15)
 
 [node name="point_2" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.961625, 0.55, -15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.55, -15)
 
 [node name="point_3" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.961625, 0.55, 15.005619)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.55, 15)
 
 [node name="point_4" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.949992, 0.55, 15.005619)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0.55, 15)

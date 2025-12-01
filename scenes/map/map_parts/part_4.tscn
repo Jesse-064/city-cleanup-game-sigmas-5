@@ -1,3 +1,19 @@
-[gd_scene format=3 uid="uid://dyr4248tvhp1q"]
+[gd_scene load_steps=3 format=3 uid="uid://dyr4248tvhp1q"]
 
-[node name="Part1" type="Node3D"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_2ky8c"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_2ky8c"]
+
+[node name="Part4" type="Node3D"]
+
+[node name="StaticBody3D7" type="StaticBody3D" parent="."]
+transform = Transform3D(20, 0, 0, 0, 0.5, 0, 0, 0, 20, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D7"]
+transform = Transform3D(0.9999998, 0, 0, 0, 0.9999999, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_2ky8c")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D7/CollisionShape3D"]
+transform = Transform3D(1.0000002, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_2ky8c")
+skeleton = NodePath("../..")
