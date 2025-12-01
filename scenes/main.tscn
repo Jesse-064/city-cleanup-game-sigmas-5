@@ -1,7 +1,8 @@
-[gd_scene load_steps=8 format=3 uid="uid://htwhl6dp2evy"]
+[gd_scene load_steps=9 format=3 uid="uid://htwhl6dp2evy"]
 
 [ext_resource type="PackedScene" uid="uid://0bj2h2tmmte7" path="res://scenes/objects/player.tscn" id="1_o5qli"]
 [ext_resource type="Texture2D" uid="uid://x0wwt5jxurmi" path="res://assets/textures/texture_07.png" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://brpj7x4jmhqfw" path="res://scenes/map/map.tscn" id="3_sugp2"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sugp2"]
 albedo_texture = ExtResource("2_0wfyh")
@@ -25,6 +26,7 @@ sky = SubResource("Sky_0wfyh")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
 [node name="CSGMesh3D" type="CSGMesh3D" parent="."]
+visible = false
 material_override = SubResource("StandardMaterial3D_sugp2")
 use_collision = true
 mesh = SubResource("BoxMesh_0wfyh")
@@ -34,3 +36,5 @@ environment = SubResource("Environment_sugp2")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.93716806, 0.34887838, 0, -0.34887838, 0.93716806, 0, 1.7420814, 0)
+
+[node name="Map" parent="." instance=ExtResource("3_sugp2")]
