@@ -15,10 +15,6 @@ run/main_scene="uid://ctg5ytehh60o7"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 
-[global_group]
-
-player=""
-
 [autoload]
 
 SceneTracker="*res://scripts/SceneTracker.gd"
@@ -28,6 +24,10 @@ MapGenerator="*res://scripts/map_generator.gd"
 
 window/size/viewport_width=1366
 window/size/viewport_height=768
+
+[global_group]
+
+player=""
 
 [input]
 
