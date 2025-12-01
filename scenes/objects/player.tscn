@@ -4,8 +4,8 @@
 [ext_resource type="Shape3D" uid="uid://4i6h3du6y2bo" path="res://resourses/player_standing_collision.tres" id="2_h5uus"]
 [ext_resource type="Shape3D" uid="uid://ch866xnvfmrra" path="res://resourses/player_crouching_collision.tres" id="3_54rde"]
 [ext_resource type="Texture2D" uid="uid://cjwwjqkj6sj7v" path="res://assets/textures/Screenshot 2025-11-27 111910.png" id="4_54rde"]
-[ext_resource type="Script" path="res://scenes/objects/weapon.gd" id="4_q8hb4"]
-[ext_resource type="Script" uid="uid://bg2k2ik3q6u6y" path="res://scripts/health_manager.gd" id="6_ksjmp"]
+[ext_resource type="Script" uid="uid://t2ro6hgrjg06" path="res://scenes/objects/weapon.gd" id="4_q8hb4"]
+[ext_resource type="Script" uid="uid://caw2tteeldr2" path="res://scripts/health_manager.gd" id="6_ksjmp"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q8hb4"]
 albedo_texture = ExtResource("4_54rde")

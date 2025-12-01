@@ -38,7 +38,7 @@ func _input(event: InputEvent) -> void:
 		if event is InputEventMouseMotion:
 			self.rotate_y(deg_to_rad(-event.relative.x * mouse_sens))
 			head.rotate_x(deg_to_rad(-event.relative.y * mouse_sens))
-			head.rotation.x = clamp(head.rotation.x, deg_to_rad(-80), deg_to_rad(60))
+			head.rotation.x = clamp(head.rotation.x, deg_to_rad(-90), deg_to_rad(90))
 		
 	if Input.is_action_pressed("crouch"):
 		crouching = true
