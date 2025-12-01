@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3 uid="uid://dsh20qje024gr"]
+
+[ext_resource type="Shader" uid="uid://c5tyed4esqdkd" path="res://scenes/map/map_parts/map shaders/water/water.gdshader" id="1_ahxdy"]
+[ext_resource type="Texture2D" uid="uid://dp12cqitkn2dq" path="res://scenes/map/map_parts/map shaders/water/water.jpg" id="2_s2ht7"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ahxdy")
+shader_parameter/slide_speed = 0.05
+shader_parameter/wobble_speed = 0.05
+shader_parameter/wobble_intensity = 0.4
+shader_parameter/texture_scale = 0.2
+shader_parameter/water = ExtResource("2_s2ht7")
