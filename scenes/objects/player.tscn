@@ -1,6 +1,7 @@
-[gd_scene load_steps=10 format=3 uid="uid://0bj2h2tmmte7"]
+[gd_scene load_steps=11 format=3 uid="uid://0bj2h2tmmte7"]
 
 [ext_resource type="Script" uid="uid://btipba3vj4a42" path="res://scripts/player_controller.gd" id="1_a8lix"]
+[ext_resource type="PackedScene" uid="uid://coekjukife76u" path="res://scenes/ui/HUD.tscn" id="2_2rlf8"]
 [ext_resource type="Shape3D" uid="uid://4i6h3du6y2bo" path="res://resourses/player_standing_collision.tres" id="2_h5uus"]
 [ext_resource type="Shape3D" uid="uid://ch866xnvfmrra" path="res://resourses/player_crouching_collision.tres" id="3_54rde"]
 [ext_resource type="Texture2D" uid="uid://cjwwjqkj6sj7v" path="res://assets/textures/Screenshot 2025-11-27 111910.png" id="4_54rde"]
@@ -45,3 +46,5 @@ mesh = SubResource("CapsuleMesh_a8lix")
 
 [node name="Node" type="Node" parent="."]
 script = ExtResource("6_ksjmp")
+
+[node name="Control" parent="." instance=ExtResource("2_2rlf8")]

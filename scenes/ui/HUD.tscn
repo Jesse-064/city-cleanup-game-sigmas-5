@@ -14,11 +14,12 @@ script = ExtResource("1_kw0id")
 
 [node name="Label" type="Label" parent="."]
 layout_mode = 0
-offset_left = 1201.0
-offset_right = 1286.0
-offset_bottom = 45.0
+offset_left = 1272.0
+offset_top = 15.0
+offset_right = 1309.0
+offset_bottom = 60.0
 theme_override_font_sizes/font_size = 32
-text = "Coins"
+text = "56"
 
 [node name="TextureRect" type="TextureRect" parent="."]
 layout_mode = 0
@@ -26,6 +27,6 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="Coin" type="Sprite2D" parent="TextureRect"]
-position = Vector2(1327, 40)
-scale = Vector2(0.15, 0.15)
+position = Vector2(1331, 37)
+scale = Vector2(0.08, 0.08)
 texture = ExtResource("2_atyv1")
