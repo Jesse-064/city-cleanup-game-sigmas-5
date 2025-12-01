@@ -7,8 +7,8 @@ func _ready() -> void:
 
 func _on_options_button_pressed() -> void:
 	print("Options")
-	SceneTracker.change_scene("res://scenes/options.tscn")
+	SceneTracker.change_scene("res://scenes/ui/options.tscn")
 
 func _on_main_menu_button_pressed() -> void:
 	print("Escape")
-	SceneTracker.change_scene("res://scenes/ui.tscn")
+	SceneTracker.change_scene("res://scenes/ui/menu_menu.tscn")

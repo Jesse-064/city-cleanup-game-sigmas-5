@@ -38,11 +38,11 @@ func _on_slider_value_changed(value: float) -> void:
 # Buttons
 func _on_main_menu_button_pressed() -> void:
 	print("Main menu")
-	SceneTracker.change_scene("res://scenes/ui.tscn")
+	SceneTracker.change_scene("res://scenes/ui/main_menu.tscn")
 
 func _on_escape_menu_button_pressed() -> void:
 	print("Escape menu")
-	var menu_scene = preload("res://scenes/escape_menu.tscn").instantiate()
+	var menu_scene = preload("res://scenes/ui/escape_menu.tscn").instantiate()
 
 	# Safe previous_scene assignment
 	var current_scene_path: String = ""
