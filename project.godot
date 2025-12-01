@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="city cleanup"
-run/main_scene="uid://htwhl6dp2evy"
+run/main_scene="uid://dnp346f2bgoyg"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
+
+[global_group]
+
+player=""
 
 [input]
 

@@ -1,0 +1,77 @@
+[gd_scene load_steps=12 format=4 uid="uid://dnp346f2bgoyg"]
+
+[ext_resource type="PackedScene" uid="uid://0bj2h2tmmte7" path="res://scenes/objects/player.tscn" id="1_y7jog"]
+[ext_resource type="PackedScene" uid="uid://dyjotm18jek6k" path="res://scenes/objects/plastic_enemy.tscn" id="2_gep6m"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_gep6m"]
+_surfaces = [{
+"aabb": AABB(-5, -0.5, -5, 10, 1, 10),
+"attribute_data": PackedByteArray("AACAPwAAAAAAAIA/AAAAP6uqKj8AAAA/q6qqPgAAAD+rqqo+AACAPwAAAAAAAIA/q6oqPwAAAD8AAIA/AAAAP6uqKj8AAIA/AAAAAAAAAD+rqqo+AAAAPwAAAAAAAIA/q6oqPwAAAD+rqio/AACAP6uqqj4AAIA/AAAAAAAAAACrqqo+AAAAAAAAAAAAAAA/AACAPwAAAD8AAIA/AACAP6uqKj8AAIA/q6oqPwAAAACrqio/AAAAP6uqqj4AAAA/q6qqPgAAAACrqqo+AAAAPwAAAAAAAAA/q6oqPwAAAAAAAIA/AAAAAKuqKj8AAAA/q6qqPgAAAD+rqio/AAAAP6uqqj4AAIA/q6qqPgAAAACrqio/AAAAAKuqqj4AAAA/"),
+"format": 34359738391,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 36,
+"vertex_data": PackedByteArray("AACgwAAAAD8AAKDAAACgwAAAAL8AAKDAAACgQAAAAL8AAKDAAACgwAAAAD8AAKBAAACgwAAAAL8AAKBAAACgwAAAAL8AAKDAAACgwAAAAL8AAKBAAACgQAAAAL8AAKBAAACgwAAAAL8AAKDAAACgwAAAAD8AAKDAAACgwAAAAD8AAKBAAACgwAAAAL8AAKDAAACgwAAAAD8AAKBAAACgwAAAAD8AAKDAAACgQAAAAD8AAKDAAACgwAAAAD8AAKBAAACgQAAAAD8AAKBAAACgwAAAAL8AAKBAAACgQAAAAL8AAKBAAACgQAAAAL8AAKDAAACgwAAAAL8AAKDAAACgQAAAAD8AAKDAAACgQAAAAL8AAKDAAACgQAAAAL8AAKBAAACgQAAAAD8AAKBAAACgQAAAAL8AAKBAAACgwAAAAL8AAKBAAACgQAAAAD8AAKDAAACgwAAAAD8AAKDAAACgQAAAAL8AAKDAAACgQAAAAD8AAKBAAACgwAAAAD8AAKBAAACgQAAAAD8AAKDAAACgQAAAAD8AAKBAAACgQAAAAD8AAKDAAACgQAAAAL8AAKBA/////wAA/7//////AAD/v/////8AAP+/AAD/f/9//78AAP9//3//vwAA/3//f/+//38AAP///7//fwAA////v/9/AAD///+/AAD/f/9//78AAP9//3//vwAA/3//f/+//3///wAA/7//f///AAD/v/9///8AAP+//3//f////7//f/9/////v/9//3////+//38AAP///7//fwAA////v/9/AAD///+/////f/////////9//////////3///////3//f////7//f/9/////v/9//3////+//////wAA/7//////AAD/v/////8AAP+//3///wAA/7//f///AAD/v/9///8AAP+/////f/////////9//////////3//////")
+}]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_gep6m"]
+data = PackedVector3Array(-5, 0.5, -5, -5, -0.5, -5, 5, -0.5, -5, -5, 0.5, 5, -5, -0.5, 5, -5, -0.5, -5, -5, -0.5, 5, 5, -0.5, 5, -5, -0.5, -5, -5, 0.5, -5, -5, 0.5, 5, -5, -0.5, -5, -5, 0.5, 5, -5, 0.5, -5, 5, 0.5, -5, -5, 0.5, 5, 5, 0.5, 5, -5, -0.5, 5, 5, -0.5, 5, 5, -0.5, -5, -5, -0.5, -5, 5, 0.5, -5, 5, -0.5, -5, 5, -0.5, 5, 5, 0.5, 5, 5, -0.5, 5, -5, -0.5, 5, 5, 0.5, -5, -5, 0.5, -5, 5, -0.5, -5, 5, 0.5, 5, -5, 0.5, 5, 5, 0.5, -5, 5, 0.5, 5, 5, 0.5, -5, 5, -0.5, 5)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_gep6m"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ainam"]
+
+[sub_resource type="Sky" id="Sky_0wfyh"]
+sky_material = SubResource("ProceduralSkyMaterial_ainam")
+
+[sub_resource type="Environment" id="Environment_mo2s0"]
+background_mode = 2
+sky = SubResource("Sky_0wfyh")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_gep6m"]
+size = Vector2(100, 100)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ainam"]
+data = PackedVector3Array(50, 0, 50, -50, 0, 50, 50, 0, -50, -50, 0, 50, -50, 0, -50, 50, 0, -50)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_mo2s0"]
+vertices = PackedVector3Array(50, 0, 50, -50, 0, 50, 50, 0, -50, -50, 0, -50)
+polygons = [PackedInt32Array(0, 1, 2), PackedInt32Array(1, 3, 2)]
+
+[node name="EnemyTest" type="Node3D"]
+
+[node name="Player" parent="." instance=ExtResource("1_y7jog")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.92817, 0.5, 0)
+
+[node name="CSGBakedMeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(5.4513516, 0, 0, 0, 1, 0, 0, 0, 5.330479, 0, 0, 0)
+mesh = SubResource("ArrayMesh_gep6m")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBakedMeshInstance3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBakedMeshInstance3D/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_gep6m")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="CSGBakedMeshInstance3D"]
+navigation_mesh = SubResource("NavigationMesh_gep6m")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_mo2s0")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.93716806, 0.34887838, 0, -0.34887838, 0.93716806, 0, 1.7420814, 0)
+
+[node name="PlasticEnemy" parent="." instance=ExtResource("2_gep6m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 99.77045, 0.75479555, 4.756765)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74.59043, 0, 0)
+mesh = SubResource("PlaneMesh_gep6m")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_ainam")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="MeshInstance3D"]
+navigation_mesh = SubResource("NavigationMesh_mo2s0")

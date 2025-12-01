@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://dyjotm18jek6k"]
+
+[ext_resource type="Script" uid="uid://cpp0t5t13nm3q" path="res://scripts/fog-monster.gd" id="1_5ecah"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5ecah"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_fwkyf"]
+height = 5.0
+radius = 2.5
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_5ecah"]
+
+[node name="PlasticEnemy" type="CharacterBody3D"]
+script = ExtResource("1_5ecah")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+debug_enabled = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_5ecah")
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("CylinderShape3D_fwkyf")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_5ecah")

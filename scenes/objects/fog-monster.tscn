@@ -1,0 +1,65 @@
+[gd_scene load_steps=11 format=3 uid="uid://lu50ou7cl35d"]
+
+[ext_resource type="Script" uid="uid://cpp0t5t13nm3q" path="res://Scripts/fog-monster.gd" id="1_7ifby"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_b77j3"]
+
+[sub_resource type="Gradient" id="Gradient_b77j3"]
+offsets = PackedFloat32Array(0.12676056, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_b77j3"]
+
+[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_w66vv"]
+width = 128
+height = 128
+depth = 128
+noise = SubResource("FastNoiseLite_b77j3")
+color_ramp = SubResource("Gradient_b77j3")
+
+[sub_resource type="FogMaterial" id="FogMaterial_b77j3"]
+density = 2.0
+albedo = Color(0.83889705, 0.83889705, 0.838897, 1)
+emission = Color(0.48178947, 0.48178947, 0.48178947, 1)
+edge_fade = 0.2
+density_texture = SubResource("NoiseTexture3D_w66vv")
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_b77j3"]
+height = 5.0
+radius = 2.5
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_w66vv"]
+
+[sub_resource type="Sky" id="Sky_5d5a4"]
+sky_material = SubResource("ProceduralSkyMaterial_w66vv")
+
+[sub_resource type="Environment" id="Environment_2uq6s"]
+background_mode = 2
+sky = SubResource("Sky_5d5a4")
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0
+
+[node name="FogMonster" type="CharacterBody3D"]
+script = ExtResource("1_7ifby")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_b77j3")
+
+[node name="FogVolume" type="FogVolume" parent="."]
+size = Vector3(5, 10, 5)
+shape = 0
+material = SubResource("FogMaterial_b77j3")
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("CylinderShape3D_b77j3")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_2uq6s")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]
