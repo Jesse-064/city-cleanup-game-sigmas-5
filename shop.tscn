@@ -1,0 +1,27 @@
+[gd_scene load_steps=2 format=3 uid="uid://c6j2jnbe0icbl"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_rplqf"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="shell" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+size = Vector3(15, 5, 20)
+
+[node name="betweenlevel is real" type="CSGBox3D" parent="shell"]
+operation = 2
+size = Vector3(10, 4, 15)
+
+[node name="she shop on my shop til i shop" type="CSGBox3D" parent="shell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.489971, -0.20000005, -1.094)
+operation = 2
+size = Vector3(1, 1, 2)
+
+[node name="upping them grades boiii" type="CSGBox3D" parent="shell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1255708, -0.100000024, 7.897155)
+operation = 2
+size = Vector3(2, 1.5, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8396084, 0)
+mesh = SubResource("CapsuleMesh_rplqf")
