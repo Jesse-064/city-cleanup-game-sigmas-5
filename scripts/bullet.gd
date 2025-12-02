@@ -16,3 +16,12 @@ func process_movement(delta):
 	velocity.y -= 100 * delta
 	multiplier -= 0.1
 	move_and_slide()
+
+
+func _on_area_3d_body_entered(body: Node3D) -> void:
+	print(body)
+	var HealthManager = body.get_node_or_null("HealthManager")
+	if HealthManager:
+		HealthManager.hurt(5)
+		print(HealthManager.health)
+	queue_free()

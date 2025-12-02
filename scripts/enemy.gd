@@ -8,11 +8,12 @@ extends CharacterBody3D
 @export var melee_range: float = 1.5
 @export var ranged_min_range: float = 5.0
 @export var ranged_max_range: float = 10.0
-@onready var bullet_scene: PackedScene = preload("res://scenes/objects/bullet.tscn")
 
 # --- Components ---
 @onready var head: Node3D = $Head
 @onready var nav_agent: NavigationAgent3D = $NavigationAgent3D
+@onready var bullet_scene: PackedScene = preload("res://scenes/objects/enemy_bullet.tscn")
+@onready var Healthmanager: Node = $HealthManager
 
 # --- Internal ---
 var player: CharacterBody3D = null
@@ -36,6 +37,7 @@ func _ready():
 
 # --- Physics process ---
 func _physics_process(delta):
+	if Healthmanager.is_dead(): queue_free()
 	if not player or not is_instance_valid(player) or state == "dead":
 		return
 

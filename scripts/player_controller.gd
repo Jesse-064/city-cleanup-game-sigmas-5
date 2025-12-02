@@ -57,7 +57,7 @@ func process_input():
 	direction = Vector3()
 	direction = -Input.get_axis("backward", "forward") * transform.basis.z + Input.get_axis("left", "right") * transform.basis.x
 	wish_jump = Input.is_action_just_pressed("jump")
-	wish_shoot = Input.is_action_pressed("shoot")
+	wish_shoot = Input.is_action_just_pressed("shoot")
 	dashing = Input.is_action_just_pressed("dash")
 	if Input.is_action_just_pressed("launch"):
 		force_set_velocity(Vector3(0, 0, 5))

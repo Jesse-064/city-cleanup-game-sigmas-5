@@ -36,7 +36,7 @@ mesh = SubResource("CapsuleMesh_5ecah")
 [node name="Head" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
 
-[node name="Node" type="Node" parent="."]
+[node name="HealthManager" type="Node" parent="."]
 script = ExtResource("4_hw042")
 
 [node name="ShootPoint" type="Node3D" parent="."]
