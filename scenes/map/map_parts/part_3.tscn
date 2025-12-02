@@ -1,19 +1,174 @@
-[gd_scene load_steps=3 format=3 uid="uid://bi8fjnhrpta1e"]
+[gd_scene load_steps=10 format=3 uid="uid://bi8fjnhrpta1e"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2x2nc"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_2x2nc"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_yt2ru"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wdxro"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hy1qe"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_nmwv0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vjy6y"]
+albedo_color = Color(0.29219002, 0.29219005, 0.29219002, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_p34mn"]
+material = SubResource("StandardMaterial3D_vjy6y")
+radius = 0.25
+height = 0.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_wjhls"]
+material = SubResource("StandardMaterial3D_vjy6y")
+radius = 0.125
+height = 0.25
+
 [node name="Part3" type="Node3D"]
 
-[node name="StaticBody3D7" type="StaticBody3D" parent="."]
+[node name="floor" type="StaticBody3D" parent="."]
 transform = Transform3D(20, 0, 0, 0, 0.5, 0, 0, 0, 20, 0, 0, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D7"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floor"]
 transform = Transform3D(0.9999998, 0, 0, 0, 0.9999999, 0, 0, 0, 1, 0, 0, 0)
 shape = SubResource("BoxShape3D_2x2nc")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D7/CollisionShape3D"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="floor/CollisionShape3D"]
 transform = Transform3D(1.0000002, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("BoxMesh_2x2nc")
 skeleton = NodePath("../..")
+
+[node name="factory" type="StaticBody3D" parent="."]
+
+[node name="building" type="CollisionShape3D" parent="factory"]
+transform = Transform3D(16, 0, 0, 0, 6.5, 0, 0, 0, 16, 0, 1, 0)
+shape = SubResource("BoxShape3D_yt2ru")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="factory/building"]
+
+[node name="roof" type="CollisionShape3D" parent="factory"]
+transform = Transform3D(16, 0, 0, 0, 8.298271, 0, 0, 0, 16, 0, 8.30681, 0)
+shape = SubResource("BoxShape3D_wdxro")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="factory/roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0036603212, 0)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="factory/roof/CSGBox3D"]
+transform = Transform3D(0.80889386, -0.30493796, 0, 1.1336428, 0.80889386, 0, 0, 0, 1.0342727, -0.41476426, 0.5212921, 0)
+operation = 2
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="factory/roof/CSGBox3D"]
+transform = Transform3D(-0.80901694, 0.30485004, -9.0418986e-08, 1.1333159, 0.80901694, 0, 7.072651e-08, -2.6650842e-08, -1.0342727, 0.43983415, 0.5212921, 0)
+operation = 2
+
+[node name="chimny 1" type="CollisionShape3D" parent="factory"]
+transform = Transform3D(1, 0, 0, 0, 2.1898563, 0, 0, 0, 1, 0.204, 13.126, -6)
+shape = SubResource("BoxShape3D_hy1qe")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="factory/chimny 1"]
+mesh = SubResource("BoxMesh_nmwv0")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="factory/chimny 1"]
+transform = Transform3D(1.4, 0, 0, 0, 0.2, 0, 0, 0, 1.4, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_nmwv0")
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="factory/chimny 1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+amount = 30
+mesh = SubResource("SphereMesh_p34mn")
+direction = Vector3(0, 10, -8.245)
+spread = 15.0
+flatness = 1.0
+initial_velocity_min = 3.0
+initial_velocity_max = 7.0
+angular_velocity_max = 10.0
+tangential_accel_min = -72.16
+tangential_accel_max = 72.16
+
+[node name="CPUParticles3D2" type="CPUParticles3D" parent="factory/chimny 1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+amount = 30
+mesh = SubResource("SphereMesh_wjhls")
+direction = Vector3(0, 10, -8.245)
+spread = 15.0
+flatness = 1.0
+initial_velocity_min = 3.0
+initial_velocity_max = 10.0
+angular_velocity_max = 10.0
+tangential_accel_min = -72.16
+tangential_accel_max = 72.16
+
+[node name="chimny 2" type="CollisionShape3D" parent="factory"]
+transform = Transform3D(1, 0, 0, 0, 2.1898563, 0, 0, 0, 1, 0.204, 13.126, 0)
+shape = SubResource("BoxShape3D_hy1qe")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="factory/chimny 2"]
+mesh = SubResource("BoxMesh_nmwv0")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="factory/chimny 2"]
+transform = Transform3D(1.4, 0, 0, 0, 0.2, 0, 0, 0, 1.4, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_nmwv0")
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="factory/chimny 2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+amount = 30
+mesh = SubResource("SphereMesh_p34mn")
+direction = Vector3(0, 10, -8.245)
+spread = 15.0
+flatness = 1.0
+initial_velocity_min = 3.0
+initial_velocity_max = 7.0
+angular_velocity_max = 10.0
+tangential_accel_min = -72.16
+tangential_accel_max = 72.16
+
+[node name="CPUParticles3D2" type="CPUParticles3D" parent="factory/chimny 2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+amount = 30
+mesh = SubResource("SphereMesh_wjhls")
+direction = Vector3(0, 10, -8.245)
+spread = 15.0
+flatness = 1.0
+initial_velocity_min = 3.0
+initial_velocity_max = 10.0
+angular_velocity_max = 10.0
+tangential_accel_min = -72.16
+tangential_accel_max = 72.16
+
+[node name="chimny 3" type="CollisionShape3D" parent="factory"]
+transform = Transform3D(1, 0, 0, 0, 2.1898563, 0, 0, 0, 1, 0.204, 13.126, 6)
+shape = SubResource("BoxShape3D_hy1qe")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="factory/chimny 3"]
+mesh = SubResource("BoxMesh_nmwv0")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="factory/chimny 3"]
+transform = Transform3D(1.4, 0, 0, 0, 0.2, 0, 0, 0, 1.4, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_nmwv0")
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="factory/chimny 3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+amount = 30
+mesh = SubResource("SphereMesh_p34mn")
+direction = Vector3(0, 10, -8.245)
+spread = 15.0
+flatness = 1.0
+initial_velocity_min = 3.0
+initial_velocity_max = 7.0
+angular_velocity_max = 10.0
+tangential_accel_min = -72.16
+tangential_accel_max = 72.16
+
+[node name="CPUParticles3D2" type="CPUParticles3D" parent="factory/chimny 3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+amount = 30
+mesh = SubResource("SphereMesh_wjhls")
+direction = Vector3(0, 10, -8.245)
+spread = 15.0
+flatness = 1.0
+initial_velocity_min = 3.0
+initial_velocity_max = 10.0
+angular_velocity_max = 10.0
+tangential_accel_min = -72.16
+tangential_accel_max = 72.16
