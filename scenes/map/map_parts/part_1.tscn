@@ -10,14 +10,14 @@
 
 [node name="Part1" type="Node3D"]
 
-[node name="floor" type="StaticBody3D" parent="."]
+[node name="floor 1" type="StaticBody3D" parent="."]
 transform = Transform3D(20, 0, 0, 0, 0.5, 0, 0, 0, 20, 0, 0, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="floor"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floor 1"]
 transform = Transform3D(0.9999998, 0, 0, 0, 0.9999999, 0, 0, 0, 1, 0, 0, 0)
 shape = SubResource("BoxShape3D_kqi0k")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="floor/CollisionShape3D"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="floor 1/CollisionShape3D"]
 transform = Transform3D(1.0000002, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("BoxMesh_kqi0k")
 skeleton = NodePath("../..")
