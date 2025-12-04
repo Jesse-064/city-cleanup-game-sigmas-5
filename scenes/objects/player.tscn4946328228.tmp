@@ -1,0 +1,61 @@
+[gd_scene load_steps=13 format=3 uid="uid://0bj2h2tmmte7"]
+
+[ext_resource type="Script" uid="uid://btipba3vj4a42" path="res://scripts/player_controller.gd" id="1_a8lix"]
+[ext_resource type="PackedScene" uid="uid://coekjukife76u" path="res://scenes/ui/HUD.tscn" id="2_2rlf8"]
+[ext_resource type="Shape3D" uid="uid://4i6h3du6y2bo" path="res://resourses/player_standing_collision.tres" id="2_h5uus"]
+[ext_resource type="Shape3D" uid="uid://ch866xnvfmrra" path="res://resourses/player_crouching_collision.tres" id="3_54rde"]
+[ext_resource type="Texture2D" uid="uid://cjwwjqkj6sj7v" path="res://assets/textures/Screenshot 2025-11-27 111910.png" id="4_54rde"]
+[ext_resource type="Script" uid="uid://t2ro6hgrjg06" path="res://scenes/objects/weapon.gd" id="4_q8hb4"]
+[ext_resource type="Script" uid="uid://caw2tteeldr2" path="res://scripts/health_manager.gd" id="6_ksjmp"]
+[ext_resource type="PackedScene" uid="uid://b1a5p3oxw4oik" path="res://scenes/ui/death_screen.tscn" id="8_tuhu7"]
+[ext_resource type="PackedScene" uid="uid://bi8wtu4w0iydt" path="res://scenes/ui/escape_menu.tscn" id="9_4c2uj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q8hb4"]
+albedo_texture = ExtResource("4_54rde")
+
+[sub_resource type="QuadMesh" id="QuadMesh_h5uus"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_a8lix"]
+
+[node name="Player" type="CharacterBody3D" groups=["player"]]
+collision_layer = 4
+script = ExtResource("1_a8lix")
+
+[node name="CollisionShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = ExtResource("2_h5uus")
+
+[node name="CollisionShapeCrouching" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = ExtResource("3_54rde")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+
+[node name="Hand" type="Node3D" parent="Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.29999995, -0.8)
+script = ExtResource("4_q8hb4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Head/Hand"]
+transform = Transform3D(-4.371139e-08, 0, -1, -0.08715574, 0.9961947, 3.8096983e-09, 0.9961947, 0.08715574, -4.3545054e-08, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_q8hb4")
+mesh = SubResource("QuadMesh_h5uus")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_a8lix")
+
+[node name="HealthManager" type="Node" parent="."]
+script = ExtResource("6_ksjmp")
+
+[node name="HUD" parent="." instance=ExtResource("2_2rlf8")]
+
+[node name="DeathScreen" parent="." instance=ExtResource("8_tuhu7")]
+visible = false
+
+[node name="EscapeMenu" parent="." instance=ExtResource("9_4c2uj")]
+visible = false
+
+[connection signal="switch_to_death_screen" from="EscapeMenu" to="." method="_on_escape_menu_switch_to_death_screen"]
