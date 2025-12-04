@@ -1,8 +1,12 @@
 extends CharacterBody3D
 
 @onready var head: Node3D = $Head
+@onready var hand: Node3D = $Head/Hand
 @onready var standing_collision: CollisionShape3D = $CollisionShape
 @onready var crouching_collision: CollisionShape3D = $CollisionShapeCrouching
+@onready var bullet = preload("res://scenes/objects/bullet.tscn")
+
+@onready var pause_menu = $EscapeMenu
 
 var mouse_sens: float = 0.1
 
@@ -17,6 +21,7 @@ var friction = 8
 
 var direction = Vector3()
 var wish_jump: bool
+var wish_shoot: bool
 var crouching: bool
 var dashing: bool
 enum weapons {}
@@ -27,15 +32,15 @@ func _physics_process(delta):
 	process_movement(delta)
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseButton:
-		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-	elif event.is_action_pressed("quit"):
-		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	if event.is_action_pressed("quit"):
+		pause_menu.visible = not pause_menu.visible
+		var mousemode = Input.MOUSE_MODE_VISIBLE if pause_menu.visible else Input.MOUSE_MODE_CAPTURED
+		Input.set_mouse_mode(mousemode)
 	if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
 		if event is InputEventMouseMotion:
 			self.rotate_y(deg_to_rad(-event.relative.x * mouse_sens))
 			head.rotate_x(deg_to_rad(-event.relative.y * mouse_sens))
-			head.rotation.x = clamp(head.rotation.x, deg_to_rad(-80), deg_to_rad(60))
+			head.rotation.x = clamp(head.rotation.x, deg_to_rad(-90), deg_to_rad(90))
 		
 	if Input.is_action_pressed("crouch"):
 		crouching = true
@@ -54,12 +59,16 @@ func process_input():
 	direction = Vector3()
 	direction = -Input.get_axis("backward", "forward") * transform.basis.z + Input.get_axis("left", "right") * transform.basis.x
 	wish_jump = Input.is_action_just_pressed("jump")
+	wish_shoot = Input.is_action_just_pressed("shoot")
 	dashing = Input.is_action_just_pressed("dash")
 	if Input.is_action_just_pressed("launch"):
 		force_set_velocity(Vector3(0, 0, 5))
 
 func process_weapons():
-	pass
+	if wish_shoot:
+		var new_bullet = bullet.instantiate()
+		add_sibling(new_bullet)
+		new_bullet.global_transform = hand.global_transform
 
 func process_movement(delta):
 	var wish_dir = direction.normalized()

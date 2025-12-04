@@ -10,6 +10,7 @@ func _ready() -> void:
 	$VBoxContainer/HBoxContainer2/Button.connect("pressed", Callable(self, "_on_fullscreen_button_pressed"))
 	$VBoxContainer/Button.connect("pressed", Callable(self, "_on_main_menu_button_pressed"))
 	$VBoxContainer/Button2.connect("pressed", Callable(self, "_on_escape_menu_button_pressed"))
+	$VBoxContainer/Button3.connect("pressed", Callable(self, "_on_death_screen_button_pressed"))
 
 	# Connect slider
 	$VBoxContainer/HBoxContainer/HSlider.connect("value_changed", Callable(self, "_on_slider_value_changed"))
@@ -39,6 +40,10 @@ func _on_slider_value_changed(value: float) -> void:
 func _on_main_menu_button_pressed() -> void:
 	print("Main menu")
 	SceneTracker.change_scene("res://scenes/ui/main_menu.tscn")
+
+func _on_death_screen_button_pressed() -> void:
+	print("Main menu")
+	SceneTracker.change_scene("res://scenes/ui/death_screen.tscn")
 
 func _on_escape_menu_button_pressed() -> void:
 	print("Escape menu")

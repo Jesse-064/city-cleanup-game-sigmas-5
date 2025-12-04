@@ -1,6 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://dyjotm18jek6k"]
+[gd_scene load_steps=7 format=3 uid="uid://dyjotm18jek6k"]
 
-[ext_resource type="Script" uid="uid://cpp0t5t13nm3q" path="res://scripts/fog-monster.gd" id="1_5ecah"]
+[ext_resource type="Script" uid="uid://dygp7hcmsb6xs" path="res://scripts/enemy.gd" id="1_5ecah"]
+[ext_resource type="Script" path="res://scenes/objects/weapon.gd" id="3_r1ssc"]
+[ext_resource type="Script" uid="uid://bg2k2ik3q6u6y" path="res://scripts/health_manager.gd" id="4_hw042"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5ecah"]
 
@@ -12,6 +14,7 @@ radius = 2.5
 
 [node name="PlasticEnemy" type="CharacterBody3D"]
 script = ExtResource("1_5ecah")
+enemy_type = "papier"
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
 debug_enabled = true
@@ -29,3 +32,13 @@ shape = SubResource("CylinderShape3D_fwkyf")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh = SubResource("CapsuleMesh_5ecah")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+
+[node name="HealthManager" type="Node" parent="."]
+script = ExtResource("4_hw042")
+
+[node name="ShootPoint" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.45, -0.8)
+script = ExtResource("3_r1ssc")

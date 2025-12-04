@@ -1,19 +1,192 @@
-[gd_scene load_steps=3 format=3 uid="uid://bi8fjnhrpta1e"]
+[gd_scene load_steps=12 format=4 uid="uid://bi8fjnhrpta1e"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2x2nc"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_2x2nc"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_yt2ru"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_2x2nc"]
+_surfaces = [{
+"aabb": AABB(-0.5, -0.5, -0.5, 1, 1, 1),
+"attribute_data": PackedByteArray("AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/"),
+"format": 34359738391,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 36,
+"vertex_data": PackedByteArray("AAAAvwAAAL8AAAA/AAAAvwAAAL8AAAC/AAAAvwAAAD8AAAC/AAAAPwAAAL8AAAC/AAAAvwAAAL8AAAC/AAAAvwAAAL8AAAA/AAAAvwAAAD8AAAC/AAAAvwAAAL8AAAC/AAAAPwAAAL8AAAC/AAAAvwAAAD8AAAC/AAAAvwAAAD8AAAA/AAAAvwAAAL8AAAA/AAAAvwAAAL8AAAA/AAAAvwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAvwAAAD8AAAA/AAAAvwAAAD8AAAC/AAAAvwAAAL8AAAA/AAAAPwAAAL8AAAA/AAAAPwAAAL8AAAC/AAAAPwAAAD8AAAA/AAAAPwAAAL8AAAA/AAAAvwAAAL8AAAA/AAAAPwAAAL8AAAC/AAAAPwAAAL8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAL8AAAC/AAAAPwAAAD8AAAC/AAAAvwAAAD8AAAC/AAAAvwAAAD8AAAC/AAAAPwAAAD8AAAC/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAC/AAAAPwAAAL8AAAC/AAD/f/9//n8AAP9//3/+fwAA/3//f/5//38AAP//AAD/fwAA//8AAP9/AAD//wAA/////wAA/z//////AAD/P/////8AAP8/AAD/f/9//n8AAP9//3/+fwAA/3//f/5//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//////AAD/f/////8AAP9//////wAA/38AAP//AAD/fwAA//8AAP9/AAD//wAA/3//fwAA/z//f/9/AAD/P/9//38AAP8/////f/9//n////9//3/+f////3//f/5//////wAA/z//////AAD/P/////8AAP8//3//////AAD/f/////8AAP9//////wAA////f/9//n////9//3/+f////3//f/5/")
+}]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_yt2ru"]
+_surfaces = [{
+"aabb": AABB(-0.5, -0.5, -0.5, 1, 1, 1),
+"attribute_data": PackedByteArray("AACAPwAAAADiXjc/AAAAAAAAgD8AAIA/AACAPwAAAAA5Ufo+AACAPwAAgD89QpE+AACAPwAAAAAAAAAAAAAAAAAAgD8AAIA/AACAPwAAgD/iXjc/AAAAAOJeNz8AAIA/AACAPwAAgD8AAIA/4l43P5vo+D4AAAAAOVH6PgAAAACb6Pg+AAAAAAAAgD/iXjc/AACAPwAAAAAAAAAAAAAAADlR+j4AAIA/AACAPwAAgD+vVy4/AAAAALFXLj8AAIA/AAAAAAAAAAAAAAAAnVCjPjlR+j4AAIA/AAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AACAPwAAgD+b6Pg+AAAAAAAAAAAAAIA/AACAPwAAgD8AAIA/AAAAAK9XLj8AAAAAAAAAAAAAgD+b6Pg+AAAAAAAAAACvVy4/OVH6PgAAgD8AAAAAnVCjPp/o+D4AAIA/AACAPzlR+j4AAIA/n+j4PgAAAAA5Ufo+AAAAADlR+j4AAIA/n+j4PgAAAACb6Pg+K8J7PzeGVj+kuoc8N4ZWPyvCez9WFVM+pLqHPDeGVj+kuoc8VhVTPivCez9WFVM+irqHPCqQVj+cuoc8n+pyPivCez+p6nI+irqHPCqQVj8rwns/qepyPirCez8qkFY/"),
+"format": 34359738391,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 60,
+"vertex_data": PackedByteArray("AAAAvwAAAL8AAAC/AAAAv4Z7Xb4AAAC/AAAAvwAAAL8AAAA/AAAAvwAAAL8AAAC/7dg1PAAAAD8AAAC/AAAAv4Z7Xb4AAAC/AAAAvwAAAL8AAAC/AAAAvwAAAL8AAAA/AAAAPwAAAL8AAAC/AAAAvwAAAL8AAAA/AAAAv4Z7Xb4AAAC/AAAAv4Z7Xb4AAAA/AAAAvwAAAL8AAAA/AAAAv4Z7Xb4AAAA/nOxiPAAAAD8AAAA/7dg1PAAAAD8AAAA/nOxiPAAAAD8AAAA/AAAAv4Z7Xb4AAAA/AAAAvwAAAL8AAAC/AAAAPwAAAL8AAAC/7dg1PAAAAD8AAAC/AAAAPwAAAL8AAAC/AAAAP7teOb4AAAA/AAAAP8ZeOb4AAAC/AAAAPwAAAL8AAAC/AAAAP8ZeOb4AAAC/7dg1PAAAAD8AAAC/AAAAvwAAAL8AAAA/AAAAPwAAAL8AAAA/AAAAPwAAAL8AAAC/AAAAvwAAAL8AAAA/nOxiPAAAAD8AAAA/AAAAPwAAAL8AAAA/AAAAPwAAAL8AAAC/AAAAPwAAAL8AAAA/AAAAP7teOb4AAAA/AAAAPwAAAL8AAAA/nOxiPAAAAD8AAAA/AAAAP7teOb4AAAA/7dg1PAAAAD8AAAC/AAAAP8ZeOb4AAAC/IexiPAAAAD8AAAC/7dg1PAAAAD8AAAC/IexiPAAAAD8AAAC/7dg1PAAAAD8AAAA/7dg1PAAAAD8AAAA/IexiPAAAAD8AAAC/nOxiPAAAAD8AAAA/7dg1PAAAAD8AAAC/7dg1PAAAAD8AAAA/AAAAv4Z7Xb4AAAC/7dg1PAAAAD8AAAA/AAAAv4Z7Xb4AAAA/AAAAv4Z7Xb4AAAC/IexiPAAAAD8AAAC/AAAAP8ZeOb4AAAC/AAAAP7teOb4AAAA/IexiPAAAAD8AAAC/AAAAP7teOb4AAAA/nOxiPAAAAD8AAAA/AAD/f/9//n8AAP9//3/+fwAA/3//f/5//////wAA/z//////AAD/P/////8AAP8//38AAP//AAD/fwAA//8AAP9/AAD//wAAAAD/f/9//n8AAP9//3/+fwAA/3//f/5//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//fwAA/z//f/9/AAD/P/9//38AAP8//////wAA/z//////AAD/P/////8AAP8/////f/9//n////9//3/+f////3//f/5//////wAA/z//////AAD/P/////8AAP8//38AAP//AAD/fwAA//8AAP9/AAD//wAA/3//fwAA/z//f/9/AAD/P/9//38AAP8/////f/9//n////9//3/+f////3//f/5//3//fwAA/z//f/9/AAD/P/9//38AAP8//////wAA/z//////AAD/P/////8AAP8//3//////AAD/f/////8AAP9//////wAA/3//////AAD/f/////8AAP9//////wAATDVMtf////9MNUy1/////0w1TLX/////TDVMtf////9MNUy1/////0w1TLX/////rspPtf9//7+uyk+1/3//v67KT7X/f/+/rspPtf9//7+uyk+1/3//v67KT7X/f/+/")
+}]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_2x2nc"]
+data = PackedVector3Array(-0.5, -0.5, -0.5, -0.5, -0.2163, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.0111, 0.5, -0.5, -0.5, -0.2163, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.2163, -0.5, -0.5, -0.2163, 0.5, -0.5, -0.5, 0.5, -0.5, -0.2163, 0.5, 0.0139, 0.5, 0.5, 0.0111, 0.5, 0.5, 0.0139, 0.5, 0.5, -0.5, -0.2163, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.0111, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.181, 0.5, 0.5, -0.181, -0.5, 0.5, -0.5, -0.5, 0.5, -0.181, -0.5, 0.0111, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.0139, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.181, 0.5, 0.5, -0.5, 0.5, 0.0139, 0.5, 0.5, 0.5, -0.181, 0.5, 0.0111, 0.5, -0.5, 0.5, -0.181, -0.5, 0.0139, 0.5, -0.5, 0.0111, 0.5, -0.5, 0.0139, 0.5, -0.5, 0.0111, 0.5, 0.5, 0.0111, 0.5, 0.5, 0.0139, 0.5, -0.5, 0.0139, 0.5, 0.5, 0.0111, 0.5, -0.5, 0.0111, 0.5, 0.5, -0.5, -0.2163, -0.5, 0.0111, 0.5, 0.5, -0.5, -0.2163, 0.5, -0.5, -0.2163, -0.5, 0.0139, 0.5, -0.5, 0.5, -0.181, -0.5, 0.5, -0.181, 0.5, 0.0139, 0.5, -0.5, 0.5, -0.181, 0.5, 0.0139, 0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hy1qe"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_nmwv0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vjy6y"]
+shading_mode = 0
+albedo_color = Color(0.29219002, 0.29219005, 0.29219002, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_p34mn"]
+material = SubResource("StandardMaterial3D_vjy6y")
+radius = 0.25
+height = 0.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_wjhls"]
+material = SubResource("StandardMaterial3D_vjy6y")
+radius = 0.125
+height = 0.25
+
 [node name="Part3" type="Node3D"]
 
-[node name="StaticBody3D7" type="StaticBody3D" parent="."]
+[node name="floor 3" type="StaticBody3D" parent="."]
 transform = Transform3D(20, 0, 0, 0, 0.5, 0, 0, 0, 20, 0, 0, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D7"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floor 3"]
 transform = Transform3D(0.9999998, 0, 0, 0, 0.9999999, 0, 0, 0, 1, 0, 0, 0)
 shape = SubResource("BoxShape3D_2x2nc")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D7/CollisionShape3D"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="floor 3/CollisionShape3D"]
 transform = Transform3D(1.0000002, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("BoxMesh_2x2nc")
 skeleton = NodePath("../..")
+
+[node name="factory" type="StaticBody3D" parent="."]
+
+[node name="building" type="CollisionShape3D" parent="factory"]
+transform = Transform3D(16, 0, 0, 0, 6.5, 0, 0, 0, 16, 0, 1, 0)
+shape = SubResource("BoxShape3D_yt2ru")
+
+[node name="CSGBakedMeshInstance3D" type="MeshInstance3D" parent="factory/building"]
+mesh = SubResource("ArrayMesh_2x2nc")
+
+[node name="roof" type="MeshInstance3D" parent="factory"]
+transform = Transform3D(16, 0, 0, 0, 8.298271, 0, 0, 0, 16, 0, 8.276436, 0)
+mesh = SubResource("ArrayMesh_yt2ru")
+skeleton = NodePath("")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="factory/roof"]
+shape = SubResource("ConcavePolygonShape3D_2x2nc")
+
+[node name="chimny 1" type="CollisionShape3D" parent="factory"]
+transform = Transform3D(1, 0, 0, 0, 2.1898563, 0, 0, 0, 1, 0.204, 13.126, -6)
+shape = SubResource("BoxShape3D_hy1qe")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="factory/chimny 1"]
+mesh = SubResource("BoxMesh_nmwv0")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="factory/chimny 1"]
+transform = Transform3D(1.4, 0, 0, 0, 0.2, 0, 0, 0, 1.4, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_nmwv0")
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="factory/chimny 1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+amount = 30
+mesh = SubResource("SphereMesh_p34mn")
+direction = Vector3(0, 10, -8.245)
+spread = 15.0
+flatness = 1.0
+initial_velocity_min = 3.0
+initial_velocity_max = 7.0
+angular_velocity_max = 10.0
+tangential_accel_min = -72.16
+tangential_accel_max = 72.16
+
+[node name="CPUParticles3D2" type="CPUParticles3D" parent="factory/chimny 1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+amount = 30
+mesh = SubResource("SphereMesh_wjhls")
+direction = Vector3(0, 10, -8.245)
+spread = 15.0
+flatness = 1.0
+initial_velocity_min = 3.0
+initial_velocity_max = 10.0
+angular_velocity_max = 10.0
+tangential_accel_min = -72.16
+tangential_accel_max = 72.16
+
+[node name="chimny 2" type="CollisionShape3D" parent="factory"]
+transform = Transform3D(1, 0, 0, 0, 2.1898563, 0, 0, 0, 1, 0.204, 13.126, 0)
+shape = SubResource("BoxShape3D_hy1qe")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="factory/chimny 2"]
+mesh = SubResource("BoxMesh_nmwv0")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="factory/chimny 2"]
+transform = Transform3D(1.4, 0, 0, 0, 0.2, 0, 0, 0, 1.4, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_nmwv0")
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="factory/chimny 2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+amount = 30
+mesh = SubResource("SphereMesh_p34mn")
+direction = Vector3(0, 10, -8.245)
+spread = 15.0
+flatness = 1.0
+initial_velocity_min = 3.0
+initial_velocity_max = 7.0
+angular_velocity_max = 10.0
+tangential_accel_min = -72.16
+tangential_accel_max = 72.16
+
+[node name="CPUParticles3D2" type="CPUParticles3D" parent="factory/chimny 2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+amount = 30
+mesh = SubResource("SphereMesh_wjhls")
+direction = Vector3(0, 10, -8.245)
+spread = 15.0
+flatness = 1.0
+initial_velocity_min = 3.0
+initial_velocity_max = 10.0
+angular_velocity_max = 10.0
+tangential_accel_min = -72.16
+tangential_accel_max = 72.16
+
+[node name="chimny 3" type="CollisionShape3D" parent="factory"]
+transform = Transform3D(1, 0, 0, 0, 2.1898563, 0, 0, 0, 1, 0.204, 13.126, 6)
+shape = SubResource("BoxShape3D_hy1qe")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="factory/chimny 3"]
+mesh = SubResource("BoxMesh_nmwv0")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="factory/chimny 3"]
+transform = Transform3D(1.4, 0, 0, 0, 0.2, 0, 0, 0, 1.4, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_nmwv0")
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="factory/chimny 3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+amount = 30
+mesh = SubResource("SphereMesh_p34mn")
+direction = Vector3(0, 10, -8.245)
+spread = 15.0
+flatness = 1.0
+initial_velocity_min = 3.0
+initial_velocity_max = 7.0
+angular_velocity_max = 10.0
+tangential_accel_min = -72.16
+tangential_accel_max = 72.16
+
+[node name="CPUParticles3D2" type="CPUParticles3D" parent="factory/chimny 3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+amount = 30
+mesh = SubResource("SphereMesh_wjhls")
+direction = Vector3(0, 10, -8.245)
+spread = 15.0
+flatness = 1.0
+initial_velocity_min = 3.0
+initial_velocity_max = 10.0
+angular_velocity_max = 10.0
+tangential_accel_min = -72.16
+tangential_accel_max = 72.16

@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3 uid="uid://byhic4gili4pk"]
+
+[ext_resource type="Script" uid="uid://dqeacn6q6lkbl" path="res://scripts/bullet.gd" id="1_dd4g7"]
+[ext_resource type="Script" uid="uid://bg2k2ik3q6u6y" path="res://scripts/health_manager.gd" id="2_ebqjs"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_ebqjs"]
+size = Vector3(0.2, 0.5, 0.02)
+
+[sub_resource type="PrismMesh" id="PrismMesh_js3b1"]
+left_to_right = 0.0
+size = Vector3(0.4, 0.1, 0.02)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dd4g7"]
+size = Vector3(0.099999994, 0.099999994, 0.29)
+
+[node name="Bullet" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_dd4g7")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("PrismMesh_ebqjs")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.371139e-08, -8.742278e-08, -1, 0, -1, 8.742278e-08, -1, 3.821371e-15, 4.371139e-08, 0, -0.045549713, 0.011909049)
+mesh = SubResource("PrismMesh_js3b1")
+
+[node name="Area3D" type="Area3D" parent="."]
+collision_layer = 2
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("BoxShape3D_dd4g7")
+
+[node name="HealthManager" type="Node" parent="."]
+script = ExtResource("2_ebqjs")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
