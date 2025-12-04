@@ -1,7 +1,6 @@
-[gd_scene load_steps=14 format=3 uid="uid://brpj7x4jmhqfw"]
+[gd_scene load_steps=13 format=3 uid="uid://brpj7x4jmhqfw"]
 
 [ext_resource type="Script" uid="uid://b24vlyg0jolmt" path="res://scenes/map/map.gd" id="1_sxf4j"]
-[ext_resource type="PackedScene" uid="uid://dyjotm18jek6k" path="res://scenes/objects/plastic_enemy.tscn" id="2_tqkkf"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tqkkf"]
 size = Vector3(50, 1, 50)
@@ -98,6 +97,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.5, 15)
 
 [node name="point_4" type="Marker3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0.5, 15)
-
-[node name="PlasticEnemy" parent="." instance=ExtResource("2_tqkkf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0081038475, 0.5, -0.1361885)
