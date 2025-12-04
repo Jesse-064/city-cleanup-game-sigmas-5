@@ -1,6 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://c6j2jnbe0icbl"]
+[gd_scene load_steps=7 format=3 uid="uid://c6j2jnbe0icbl"]
 
 [ext_resource type="Script" uid="uid://bs2snaa41h0og" path="res://scripts/InteractManager.gd" id="1_fefuw"]
+[ext_resource type="Texture2D" uid="uid://bga6scx764d45" path="res://assets/textures/shop.png" id="1_huoiy"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ciixy"]
+albedo_texture = ExtResource("1_huoiy")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rplqf"]
 albedo_color = Color(0.047058824, 0.6039216, 1, 1)
@@ -15,7 +19,13 @@ albedo_color = Color(0.22291014, 0.5919186, 0, 1)
 
 [node name="shell" type="CSGBox3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+material_override = SubResource("StandardMaterial3D_ciixy")
 size = Vector3(15, 5, 20)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="shell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -8)
+operation = 2
+size = Vector3(2, 2.5, 5)
 
 [node name="betweenlevel is real" type="CSGBox3D" parent="shell"]
 operation = 2
