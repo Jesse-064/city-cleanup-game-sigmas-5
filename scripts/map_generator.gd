@@ -5,6 +5,11 @@ var child_scenes := [
 	preload("res://scenes/map/map_parts/part_2.tscn"),
 	preload("res://scenes/map/map_parts/part_3.tscn"),
 	preload("res://scenes/map/map_parts/part_4.tscn"),
+	preload("res://scenes/map/map_parts/part_5.tscn"),
+	preload("res://scenes/map/map_parts/part_1.tscn"),
+	preload("res://scenes/map/map_parts/part_2.tscn"),
+	preload("res://scenes/map/map_parts/part_3.tscn"),
+	preload("res://scenes/map/map_parts/part_4.tscn"),
 	preload("res://scenes/map/map_parts/part_5.tscn")
 ]
 
