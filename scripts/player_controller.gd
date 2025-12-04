@@ -50,7 +50,7 @@ func _input(event: InputEvent) -> void:
 	if Input.is_action_pressed("crouch"):
 		crouching = true
 		friction = 1
-		head.position.y = 0.8
+		head.position.y = 1.8
 		standing_collision.disabled = true
 		crouching_collision.disabled= false
 	else:
