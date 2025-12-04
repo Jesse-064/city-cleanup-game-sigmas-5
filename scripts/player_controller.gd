@@ -26,14 +26,14 @@ var wish_jump: bool
 var wish_shoot: bool
 var crouching: bool
 var dashing: bool
-enum weapons {}
+var shoot_timer: float
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 func _physics_process(delta):
 	process_input()
-	process_weapons()
+	process_weapons(delta)
 	process_movement(delta)
 
 func _input(event: InputEvent) -> void:
@@ -64,18 +64,22 @@ func process_input():
 	direction = Vector3()
 	direction = -Input.get_axis("backward", "forward") * transform.basis.z + Input.get_axis("left", "right") * transform.basis.x
 	wish_jump = Input.is_action_just_pressed("jump")
-	wish_shoot = Input.is_action_just_pressed("shoot")
+	wish_shoot = Input.is_action_pressed("shoot")
 	dashing = Input.is_action_just_pressed("dash")
 	if Input.is_action_just_pressed("launch"):
 		force_set_velocity(Vector3(0, 0, 5))
 
 
 
-func process_weapons():
-	if wish_shoot:
+func process_weapons(delta):
+	if wish_shoot and shoot_timer <= 0:
 		var new_bullet = bullet.instantiate()
 		add_sibling(new_bullet)
 		new_bullet.global_transform = hand.global_transform
+	if shoot_timer > 0:
+		shoot_timer -= delta
+	else:
+		shoot_timer = 0.1
 
 func process_movement(delta):
 	var wish_dir = direction.normalized()
