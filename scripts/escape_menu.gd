@@ -17,5 +17,5 @@ func _on_main_menu_button_pressed() -> void:
 	SceneTracker.change_scene("res://scenes/ui/main_menu.tscn")
 
 func _on_death_screen_button_pressed() -> void:
-	print("DIE")
+	print("Death Screen")
 	emit_signal("switch_to_death_screen")
