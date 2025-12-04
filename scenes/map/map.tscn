@@ -1,8 +1,10 @@
-[gd_scene load_steps=15 format=3 uid="uid://brpj7x4jmhqfw"]
+[gd_scene load_steps=21 format=3 uid="uid://brpj7x4jmhqfw"]
 
 [ext_resource type="Script" uid="uid://b24vlyg0jolmt" path="res://scenes/map/map.gd" id="1_sxf4j"]
 [ext_resource type="PackedScene" uid="uid://dgydkd2q868qr" path="res://scenes/map/map_parts/prullenbak.tscn" id="2_tqkkf"]
-[ext_resource type="PackedScene" uid="uid://bdrnhlwycbc7u" path="res://scenes/map/shop.tscn" id="3_a2pkv"]
+[ext_resource type="PackedScene" uid="uid://big85ww0xfa8e" path="res://scenes/map/shop.tscn" id="3_a2pkv"]
+[ext_resource type="Script" uid="uid://ximguyeo2p1c" path="res://scripts/enemy dec.gd" id="4_ph54e"]
+[ext_resource type="Script" uid="uid://bmyq4pw3gfjrw" path="res://scenes/map/player dec.gd" id="5_fcby6"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tqkkf"]
 size = Vector3(50, 1, 50)
@@ -36,6 +38,17 @@ size = Vector3(68.614, 1.055, 50)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jcaow"]
 size = Vector3(68.614, 1, 50)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_fcby6"]
+data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ph54e"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vvrx0"]
+size = Vector3(102.93133, 90.659485, 101.27481)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f17u5"]
+size = Vector3(15.284157, 22.927822, 21.185974)
 
 [node name="Map" type="Node3D"]
 script = ExtResource("1_sxf4j")
@@ -118,3 +131,36 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3994341, 0.30280685, 34.933
 [node name="Label3D" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49740312, 3.363892, 27.44285)
 text = "humor"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+transform = Transform3D(2.2136567, 0, 0, 0, 2.5583441, 0, 0, 0, 1, 0.44172335, 1.8032157, 25.435545)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_fcby6")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_ph54e")
+skeleton = NodePath("../..")
+
+[node name="enemy dec" type="Area3D" parent="." node_paths=PackedStringArray("wall")]
+script = ExtResource("4_ph54e")
+wall = NodePath("../StaticBody3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="enemy dec"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.901012, 44.829742, -24.027206)
+shape = SubResource("BoxShape3D_vvrx0")
+
+[node name="player dec" type="Area3D" parent="." node_paths=PackedStringArray("wall", "point_1", "point_2", "point_3", "point_4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 40.23911)
+collision_mask = 5
+script = ExtResource("5_fcby6")
+wall = NodePath("../StaticBody3D")
+point_1 = NodePath("../point_1")
+point_2 = NodePath("../point_2")
+point_3 = NodePath("../point_3")
+point_4 = NodePath("../point_4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="player dec"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.014657974, -2.354828)
+shape = SubResource("BoxShape3D_f17u5")

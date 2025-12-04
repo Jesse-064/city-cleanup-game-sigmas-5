@@ -23,6 +23,7 @@ func fill_points_with_random_scenes(points: Array):
 
 	for i in range(points.size()):
 		var p = points[i]
+		
 
 		# verwijder oude
 		for child in p.get_children():
