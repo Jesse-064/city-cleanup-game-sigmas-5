@@ -1,4 +1,6 @@
-[gd_scene load_steps=4 format=3 uid="uid://c6j2jnbe0icbl"]
+[gd_scene load_steps=6 format=3 uid="uid://c6j2jnbe0icbl"]
+
+[ext_resource type="Script" uid="uid://bs2snaa41h0og" path="res://scripts/InteractManager.gd" id="1_viryw"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_rplqf"]
 
@@ -7,6 +9,9 @@ albedo_color = Color(0.047058824, 0.6039216, 1, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_viryw"]
 albedo_color = Color(0.7530108, 0, 0.028257756, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e7rdd"]
+albedo_color = Color(0.22291014, 0.5919186, 0, 1)
 
 [node name="Node3D" type="Node3D"]
 
@@ -32,10 +37,19 @@ size = Vector3(2, 1.5, 1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8396084, 0)
 mesh = SubResource("CapsuleMesh_rplqf")
 
-[node name="movement upgrade" type="CSGBox3D" parent="."]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -5.2274046, 1.5847614, -0.57922137)
+[node name="fast as fuck boiiii" type="CSGBox3D" parent="."]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -5.293331, 1.4571525, -0.57922137)
+use_collision = true
 material = SubResource("StandardMaterial3D_rplqf")
+script = ExtResource("1_viryw")
 
-[node name="weapon upgrade" type="CSGBox3D" parent="."]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -5.2612963, 1.5488806, -1.540904)
+[node name="PEPEPE PE PE" type="CSGBox3D" parent="."]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -5.3079677, 1.4436389, -1.1206297)
+use_collision = true
 material = SubResource("StandardMaterial3D_viryw")
+script = ExtResource("1_viryw")
+
+[node name="i need healing" type="CSGBox3D" parent="."]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -5.322217, 1.45329, -1.5617152)
+material = SubResource("StandardMaterial3D_e7rdd")
+script = ExtResource("1_viryw")
