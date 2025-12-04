@@ -1,4 +1,4 @@
-extends Area3D
+extends CSGBox3D
 class_name UpgradeObject
 
 @export var upgrade_id: String = "movement_speed"
