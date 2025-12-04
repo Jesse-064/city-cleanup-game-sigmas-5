@@ -1,4 +1,6 @@
-[gd_scene load_steps=5 format=3 uid="uid://df7a7tssen4e6"]
+[gd_scene load_steps=6 format=3 uid="uid://df7a7tssen4e6"]
+
+[ext_resource type="PackedScene" uid="uid://dyjotm18jek6k" path="res://scenes/objects/plastic_enemy.tscn" id="1_12e0n"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kqi0k"]
 
@@ -41,3 +43,9 @@ shape = SubResource("BoxShape3D_12e0n")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="tower 2/CollisionShape3D"]
 mesh = SubResource("BoxMesh_klrjr")
 skeleton = NodePath("../..")
+
+[node name="PlasticEnemy" parent="." instance=ExtResource("1_12e0n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.661399, 0.24999997, -6.122241)
+
+[node name="PlasticEnemy2" parent="." instance=ExtResource("1_12e0n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0215816, 0.24999997, 5.105691)
