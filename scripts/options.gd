@@ -42,7 +42,7 @@ func _on_main_menu_button_pressed() -> void:
 	SceneTracker.change_scene("res://scenes/ui/main_menu.tscn")
 
 func _on_death_screen_button_pressed() -> void:
-	print("Main menu")
+	print("Death Screen")
 	SceneTracker.change_scene("res://scenes/ui/death_screen.tscn")
 
 func _on_escape_menu_button_pressed() -> void:
