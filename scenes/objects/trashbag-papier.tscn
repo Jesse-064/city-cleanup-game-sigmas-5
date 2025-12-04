@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://bdvijgvn6wfbp"]
+
+[ext_resource type="Texture2D" uid="uid://dv0qtpdo55jle" path="res://assets/textures/trashbag-papier.png" id="1_0vkqb"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1gpgh"]
+transparency = 1
+albedo_texture = ExtResource("1_0vkqb")
+billboard_mode = 1
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_5gixg"]
+material = SubResource("StandardMaterial3D_1gpgh")
+size = Vector2(1, 1)
+orientation = 2
+
+[node name="TrashbagPapier" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_5gixg")
