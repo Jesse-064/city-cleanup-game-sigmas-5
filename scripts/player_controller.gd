@@ -8,6 +8,7 @@ extends CharacterBody3D
 
 @onready var pause_menu = $EscapeMenu
 @onready var death_screen = $DeathScreen
+@onready var options = $Options
 
 var mouse_sens: float = 0.1
 
@@ -26,6 +27,9 @@ var wish_shoot: bool
 var crouching: bool
 var dashing: bool
 enum weapons {}
+
+func _ready() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 func _physics_process(delta):
 	process_input()
@@ -102,14 +106,12 @@ func force_set_velocity(dir: Vector3):
 	velocity = dir
 
 func update_velocity_ground(wish_dir: Vector3, delta):
-	# Apply friction when on the ground and then accelerate
 	var speed = velocity.length()
 	
 	if speed != 0:
 		var control = max(STOP_SPEED, speed)
 		var drop = control * friction * delta
 		
-		# Scale the velocity based on friction
 		velocity *= max(speed - drop, 0) / speed
 	
 	return accelerate(wish_dir, MAX_VELOCITY_GROUND, delta)
@@ -121,3 +123,7 @@ func update_velocity_air(wish_dir: Vector3, delta):
 func _on_escape_menu_switch_to_death_screen() -> void:
 	pause_menu.visible = false
 	death_screen.visible = true
+
+func _on_escape_menu_switch_to_options() -> void:
+	pause_menu.visible = false
+	options.visible = true

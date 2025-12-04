@@ -1,22 +1,27 @@
 extends CharacterBody3D
 
-@onready var rng = RandomNumberGenerator.new()
-@onready var multiplier: float = 20.0
-@onready var spread = 0.1
+@onready var InitialImpulse: float = 20.0
+@onready var lifespan: float = 1.0
+@onready var drag: float = 0.1
 
+var local_velocity : Vector3
+
+func _ready() -> void:
+	local_velocity += Vector3(0,0,-InitialImpulse)
 
 func _process(delta: float) -> void:
 	process_movement(delta)
-	if multiplier <=0:
+	if lifespan <= 0.0:
 		queue_free()
+	lifespan -= delta
+	
 
 func process_movement(delta):
-	var direction = -global_transform.basis.z
-	velocity = direction*multiplier
-	velocity.y -= 100 * delta
-	multiplier -= 0.1
+	velocity = transform.basis * local_velocity
+	if local_velocity.z > 0:
+		local_velocity.z += drag
+	rotate_object_local(Vector3(-1,0,0),0.5*delta)
 	move_and_slide()
-
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	print(body)
