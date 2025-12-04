@@ -57,3 +57,5 @@ visible = false
 
 [node name="EscapeMenu" parent="." instance=ExtResource("9_4c2uj")]
 visible = false
+
+[connection signal="switch_to_death_screen" from="EscapeMenu" to="." method="_on_escape_menu_switch_to_death_screen"]

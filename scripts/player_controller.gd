@@ -7,6 +7,7 @@ extends CharacterBody3D
 @onready var bullet = preload("res://scenes/objects/bullet.tscn")
 
 @onready var pause_menu = $EscapeMenu
+@onready var death_screen = $DeathScreen
 
 var mouse_sens: float = 0.1
 
@@ -64,6 +65,8 @@ func process_input():
 	if Input.is_action_just_pressed("launch"):
 		force_set_velocity(Vector3(0, 0, 5))
 
+
+
 func process_weapons():
 	if wish_shoot:
 		var new_bullet = bullet.instantiate()
@@ -113,3 +116,8 @@ func update_velocity_ground(wish_dir: Vector3, delta):
 	
 func update_velocity_air(wish_dir: Vector3, delta):
 	return accelerate(wish_dir, MAX_VELOCITY_AIR, delta)
+
+
+func _on_escape_menu_switch_to_death_screen() -> void:
+	pause_menu.visible = false
+	death_screen.visible = true
