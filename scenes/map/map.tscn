@@ -26,10 +26,10 @@ size = Vector3(1, 67.35394, 49.631836)
 size = Vector3(63.938408, 1.055, 50)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_04w0f"]
-size = Vector3(14.313599, 1, 17.008223)
+size = Vector3(14.313599, 1, 19.103722)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_sqgf4"]
-size = Vector3(14.314, 1, 16.508503)
+size = Vector3(14.314, 1, 19.214212)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fcby6"]
 size = Vector3(68.614, 1.055, 50)
@@ -73,11 +73,11 @@ transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -1, -4.371139e-08, 0, 4
 shape = SubResource("BoxShape3D_ph54e")
 
 [node name="CollisionShape3D6" type="CollisionShape3D" parent="invis border"]
-transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -1, -4.371139e-08, 0, 4.371139e-08, -1, -4.371139e-08, 18.468975, 7.019001, 25.012)
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -1, -4.371139e-08, 0, 4.371139e-08, -1, -4.371139e-08, 17.421227, 7.019001, 25.012)
 shape = SubResource("BoxShape3D_04w0f")
 
 [node name="CollisionShape3D7" type="CollisionShape3D" parent="invis border"]
-transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -1, -4.371139e-08, 0, 4.371139e-08, -1, -4.371139e-08, -18.057817, 7.019001, 25.012)
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -1, -4.371139e-08, 0, 4.371139e-08, -1, -4.371139e-08, -16.704964, 7.019001, 25.012)
 shape = SubResource("BoxShape3D_sqgf4")
 
 [node name="CollisionShape3D4" type="CollisionShape3D" parent="invis border"]
@@ -113,7 +113,7 @@ transform = Transform3D(-3.059797e-08, 0, 0.7, 0, 0.7, 0, -0.7, 0, -3.059797e-08
 transform = Transform3D(-3.059797e-08, 0, 0.7, 0, 0.7, 0, -0.7, 0, -3.059797e-08, 24.474216, 0.5, -3.2487586)
 
 [node name="Node3D" parent="." instance=ExtResource("3_a2pkv")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.1265297, 0, 32.622852)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3994341, 0.30280685, 34.93365)
 
 [node name="Label3D" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8760428, 27.628521)
