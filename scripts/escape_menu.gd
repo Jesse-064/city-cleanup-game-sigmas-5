@@ -11,4 +11,4 @@ func _on_options_button_pressed() -> void:
 
 func _on_main_menu_button_pressed() -> void:
 	print("Escape")
-	SceneTracker.change_scene("res://scenes/ui/menu_menu.tscn")
+	SceneTracker.change_scene("res://scenes/ui/main_menu.tscn")
