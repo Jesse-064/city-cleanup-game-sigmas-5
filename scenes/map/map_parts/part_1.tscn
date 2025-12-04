@@ -25,7 +25,7 @@ mesh = SubResource("BoxMesh_kqi0k")
 skeleton = NodePath("../..")
 
 [node name="tower 1" type="StaticBody3D" parent="."]
-transform = Transform3D(4, 0, 0, 0, 30, 0, 0, 0, 4, -5, 16, 2)
+transform = Transform3D(4, 0, 0, 0, 30, 0, 0, 0, 4, -5, 14.988905, 2)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="tower 1"]
 shape = SubResource("BoxShape3D_12e0n")
