@@ -6,6 +6,8 @@ extends CharacterBody3D
 @onready var crouching_collision: CollisionShape3D = $CollisionShapeCrouching
 @onready var bullet = preload("res://scenes/objects/bullet.tscn")
 
+@onready var pause_menu = $EscapeMenu
+
 var mouse_sens: float = 0.1
 
 const MAX_VELOCITY_AIR = 1.0
@@ -30,10 +32,10 @@ func _physics_process(delta):
 	process_movement(delta)
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseButton:
-		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-	elif event.is_action_pressed("quit"):
-		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	if event.is_action_pressed("quit"):
+		pause_menu.visible = not pause_menu.visible
+		var mousemode = Input.MOUSE_MODE_VISIBLE if pause_menu.visible else Input.MOUSE_MODE_CAPTURED
+		Input.set_mouse_mode(mousemode)
 	if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
 		if event is InputEventMouseMotion:
 			self.rotate_y(deg_to_rad(-event.relative.x * mouse_sens))
