@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b24vlyg0jolmt" path="res://scenes/map/map.gd" id="1_sxf4j"]
 [ext_resource type="PackedScene" uid="uid://dgydkd2q868qr" path="res://scenes/map/map_parts/prullenbak.tscn" id="2_tqkkf"]
-[ext_resource type="PackedScene" path="res://scenes/map/shop.tscn" id="3_a2pkv"]
+[ext_resource type="PackedScene" uid="uid://bdrnhlwycbc7u" path="res://scenes/map/shop.tscn" id="3_a2pkv"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tqkkf"]
 size = Vector3(50, 1, 50)
@@ -116,5 +116,5 @@ transform = Transform3D(-3.059797e-08, 0, 0.7, 0, 0.7, 0, -0.7, 0, -3.059797e-08
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3994341, 0.30280685, 34.93365)
 
 [node name="Label3D" type="Label3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8760428, 27.628521)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49740312, 3.363892, 27.44285)
 text = "humor"
