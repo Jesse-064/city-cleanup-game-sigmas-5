@@ -12,9 +12,9 @@ func _on_options_button_pressed() -> void:
 	SceneTracker.change_scene("res://scenes/ui/options.tscn")
 
 func _on_start_button_pressed() -> void:
-	print("Escape")
+	print("Start Game")
 	SceneTracker.change_scene("res://scenes/main.tscn")
 
 func _on_escape_button_pressed() -> void:
-	print("Escape")
+	print("Quit Game")
 	get_tree().quit()
