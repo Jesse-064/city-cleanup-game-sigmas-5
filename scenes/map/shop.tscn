@@ -23,6 +23,7 @@ data = PackedVector3Array(-7.5, -2.5, -10, -1, -1.75, -10, -7.5, 2.5, -10, -7.5,
 [node name="shell" type="CSGBox3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 material_override = SubResource("StandardMaterial3D_ciixy")
+use_collision = true
 size = Vector3(15, 5, 20)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="shell"]
