@@ -48,7 +48,7 @@ data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0
 size = Vector3(102.93133, 90.659485, 101.27481)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_f17u5"]
-size = Vector3(15.284157, 22.927822, 21.185974)
+size = Vector3(15.284157, 22.927822, 22.818466)
 
 [node name="Map" type="Node3D"]
 script = ExtResource("1_sxf4j")
@@ -160,7 +160,9 @@ point_1 = NodePath("../point_1")
 point_2 = NodePath("../point_2")
 point_3 = NodePath("../point_3")
 point_4 = NodePath("../point_4")
+wait_before_generator = 1.0
+wall_reopen_delay = 1.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="player dec"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.014657974, -2.354828)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.014657974, -3.171074)
 shape = SubResource("BoxShape3D_f17u5")

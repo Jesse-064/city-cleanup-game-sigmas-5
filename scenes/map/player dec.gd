@@ -31,7 +31,6 @@ func _ready():
 func _on_body_entered(body):
 	if body.is_in_group("player"):
 		player_inside = true
-		enable_wall()
 		call_deferred("_delayed_wall_sequence")
 
 
@@ -52,6 +51,14 @@ func _delayed_wall_sequence() -> void:
 	add_child(pre_timer)
 	pre_timer.start()
 	await pre_timer.timeout
+	enable_wall()
+	
+	var pre_timer2 = Timer.new()
+	pre_timer2.wait_time = wait_before_generator
+	pre_timer2.one_shot = true
+	add_child(pre_timer2)
+	pre_timer2.start()
+	await pre_timer2.timeout
 
 	# Run MapGenerator
 	run_map_generator()
