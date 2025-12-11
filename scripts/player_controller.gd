@@ -131,3 +131,7 @@ func _on_escape_menu_switch_to_death_screen() -> void:
 func _on_escape_menu_switch_to_options() -> void:
 	pause_menu.visible = false
 	options.visible = true
+
+func _on_options_switch_back_to_escape_screen() -> void:
+	pause_menu.visible =true
+	options.visible = false

@@ -1,5 +1,8 @@
 extends Control
 
+@onready var options = $Options
+@onready var main_menu = $VBoxContainer
+
 func _ready() -> void:
 	# Connect the button's "pressed" signal to the handler
 	$VBoxContainer/Button.connect("pressed", Callable(self, "_on_start_button_pressed"))
@@ -8,8 +11,8 @@ func _ready() -> void:
 	self.set_meta("scene_path", "res://scenes/ui/options.tscn")  # update for this scene
 
 func _on_options_button_pressed() -> void:
-	print("Options")
-	SceneTracker.change_scene("res://scenes/ui/options.tscn")
+	options.visible = true
+	main_menu.visible = false
 
 func _on_start_button_pressed() -> void:
 	print("Start Game")
@@ -18,3 +21,7 @@ func _on_start_button_pressed() -> void:
 func _on_escape_button_pressed() -> void:
 	print("Quit Game")
 	get_tree().quit()
+
+func _on_options_switch_back() -> void:
+	options.visible = false
+	main_menu.visible = true

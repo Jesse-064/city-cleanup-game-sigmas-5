@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://ctg5ytehh60o7"]
+[gd_scene load_steps=3 format=3 uid="uid://ctg5ytehh60o7"]
 
 [ext_resource type="Script" uid="uid://dspq7k7ufsbt1" path="res://scripts/main_menu.gd" id="1_nt7q6"]
+[ext_resource type="PackedScene" uid="uid://dcnik80xqcwcn" path="res://scenes/ui/options.tscn" id="2_fe2o3"]
 
 [node name="Node2D" type="Control"]
 layout_mode = 3
@@ -42,3 +43,9 @@ text = "Options"
 layout_mode = 2
 theme_override_font_sizes/font_size = 90
 text = "Escape"
+
+[node name="Options" parent="." instance=ExtResource("2_fe2o3")]
+visible = false
+layout_mode = 1
+
+[connection signal="switch_back_to_escape_screen" from="Options" to="." method="_on_options_switch_back"]

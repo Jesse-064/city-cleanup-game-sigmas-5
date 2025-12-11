@@ -4,6 +4,7 @@ var fullscreen: bool = false
 var mouse_sensitivity: float = 0.1
 
 signal mouse_sensitivity_update(mouse_sensitivity: float)
+signal switch_back_to_escape_screen
 
 func _ready() -> void:
 	# Connect buttons
@@ -47,18 +48,11 @@ func _on_death_screen_button_pressed() -> void:
 
 func _on_escape_menu_button_pressed() -> void:
 	print("Escape menu")
-	var menu_scene = preload("res://scenes/ui/escape_menu.tscn").instantiate()
+	emit_signal("switch_back_to_escape_screen")
 
-	# Safe previous_scene assignment
-	var current_scene_path: String = ""
-	if get_tree().current_scene.has_meta("scene_path"):
-		current_scene_path = get_tree().current_scene.get_meta("scene_path")
-	else:
-		# Fallback: manually set the path to the scene you know is currently running
-		current_scene_path = "res://scenes/options.tscn"  # <-- update this to your current scene path
-
-	menu_scene.previous_scene = current_scene_path
-	add_child(menu_scene)
+func _on_back_button_pressed() -> void:
+	print("Death Screen")
+	SceneTracker.change_scene("res://scenes/ui/death_screen.tscn")
 
 # Update fullscreen button text
 func update_button_text() -> void:

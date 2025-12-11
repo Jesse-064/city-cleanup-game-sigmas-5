@@ -70,9 +70,10 @@ text = "Main Menu"
 [node name="Button2" type="Button" parent="VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "Escape Menu"
+text = "Back"
 
 [node name="Button3" type="Button" parent="VBoxContainer"]
+visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Death Screen"
